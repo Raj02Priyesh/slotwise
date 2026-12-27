@@ -22,7 +22,7 @@ export default defineConfig({
   // Runs against the production build, so run `npm run build` first.
   webServer: {
     command: `npx next start -p ${PORT}`,
-    url: `http://localhost:${PORT}/api/health`,
+    url: `http://localhost:${PORT}/api/health?db=1`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
   },

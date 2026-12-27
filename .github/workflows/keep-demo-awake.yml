@@ -1,0 +1,32 @@
+name: Keep demo awake
+
+# Render's free plan stops the app after 15 minutes without a request.
+# This runs from about 7:30 AM to 1:30 AM India time, not all day: the workspace shares
+# 750 free hours a month across its services, and going over suspends all of them.
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 2-19 * * *' # UTC, avoiding the busy start of the hour
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keep-demo-awake
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      # The favicon is served by the app without touching the database.
+      - name: Request a lightweight page, allowing time for a cold start
+        run: |
+          for attempt in 1 2 3 4; do
+            if curl -fsS --max-time 70 -o /dev/null -w '%{http_code} in %{time_total}s\n' \
+              https://slotwise-6hrk.onrender.com/favicon.ico; then
+              exit 0
+            fi
+            sleep 15
+          done
+          echo '::error::The demo did not respond'
+          exit 1

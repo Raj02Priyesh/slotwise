@@ -58,7 +58,7 @@ Every push and pull request runs [`.github/workflows/ci.yml`](.github/workflows/
 4. Production build, demo seed, then Playwright end-to-end tests (report uploaded on failure)
 5. Docker image build; on `main` the image is published to `ghcr.io/raj02priyesh/slotwise`
 
-Render deploys `main` from the Dockerfile once the checks pass, using a Neon serverless Postgres database. The container runs `prisma migrate deploy` before starting (and, with `SEED_DEMO=true`, reloads the demo business), and `/api/health` checks the database connection.
+Render deploys `main` from the Dockerfile once the checks pass, using a Neon serverless Postgres database. The container runs `prisma migrate deploy` before starting (and, with `SEED_DEMO=true`, reloads the demo business), `/api/health` confirms the app is responding, and `/api/health?db=1` also checks the database connection. A scheduled GitHub Actions workflow keeps the free demo awake from about 7:30 AM to 1:30 AM India time.
 
 ## Run it locally
 
